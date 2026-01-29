@@ -1,0 +1,32 @@
+services:  
+  ts:
+    image: node:24    
+    container_name: app-ts
+    ports: 
+      - "5070:3000"
+      - "5071:9229"
+    networks: 
+      - default
+    volumes:
+      - ./:/app/
+    working_dir: /app
+    command:
+      tail -f /dev/null
+
+  js:
+    image: node:24    
+    container_name: app-ts
+    ports: 
+      - "5072:3000"
+      - "5073:9229"
+    networks: 
+      - default
+    volumes:
+      - ./:/app/
+    working_dir: /app
+    command:
+      tail -f /dev/null
+
+networks:
+  default:
+    name: docker-network
